@@ -11,7 +11,20 @@ const Mine = () => {
     useEffect(() => {
         const getMyApps = async () => {
             const user = getData('user');
-            if (!user.id) return;
+
+            /**
+             * # Объяснение изменения
+             *
+             * Ранее, если открыть страницу неавтризованным пользователем, Next.js жаловался на то, что поле id отсутствует, так как пришло значение null, и выражение user.id возвращало ошибку.
+             * Из-за этого возникало такое сообщение:
+             *
+             * > Runtime TypeError: can't access property "id", user is null
+             *
+             * Проверка через опциональную цепочку (user?.id) позволяет избежать такой ошибки.
+             * Справка по опциональной цепочке: https://learn.javascript.ru/optional-chaining
+             */
+            if (!user?.id) return;
+
             setLoading(true);
             try {
                 const res = await fetch('api/applications', {

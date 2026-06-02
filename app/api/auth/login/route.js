@@ -17,7 +17,7 @@ export async function POST(request) {
             [login]
         );
 
-        if (result.rows.length == 0) {
+        if (result.rows.length === 0) {
             return Response.json({
                 success: false,
             }, { status: 403 });
@@ -40,7 +40,7 @@ export async function POST(request) {
             success: true,
             user: cleanUser,
         }, { status: 201 })
-    } catch (e) {
+    } catch {
         return Response.json({
             success: false,
         }, { status: 500 });

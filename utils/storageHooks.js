@@ -4,7 +4,7 @@ export const useLocalStorage = () => {
             const serializedData = JSON.stringify(data);
             sessionStorage.setItem(key, serializedData);
             return true;
-        } catch (error) {
+        } catch {
             return false;
         }
     };
@@ -18,7 +18,7 @@ export const useLocalStorage = () => {
             }
 
             return JSON.parse(serializedData);
-        } catch (error) {
+        } catch {
             return null;
         }
     };

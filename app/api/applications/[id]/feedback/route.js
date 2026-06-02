@@ -5,7 +5,7 @@ export async function POST(request) {
         const body = await request.json();
         const { review, app_id } = body;
 
-        const app = await query(`update applications 
+        const app = await query(`update applications
             set review=$1
             where id=$2
             returning *
@@ -15,10 +15,9 @@ export async function POST(request) {
             success: true,
             app: app.rows[0],
         }, { status: 201 })
-    } catch (e) {
+    } catch {
         return Response.json({
             success: false,
-
         }, { status: 500 });
     }
 }

@@ -17,7 +17,7 @@ export async function POST(request) {
             success: true,
             apps: myapps,
         }, { status: 201 })
-    } catch (e) {
+    } catch {
         return Response.json({
             success: false,
         }, { status: 500 });
